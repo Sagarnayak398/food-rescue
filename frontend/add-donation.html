@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Food Donation | FoodRescue</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7f2;
+            color: #26352b;
+        }
+
+        .navbar {
+            background: #174d35;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: 700;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+        }
+
+        .page-heading {
+            margin-top: 35px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-weight: 700;
+            color: #174d35;
+        }
+
+        .donation-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #174d35;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5ebe5;
+        }
+
+        .form-label {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 13px;
+            border-radius: 9px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #29945e;
+            box-shadow: 0 0 0 0.2rem rgba(41, 148, 94, 0.12);
+        }
+
+        .submit-btn {
+            background: #218653;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 9px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .submit-btn:hover {
+            background: #176b40;
+            color: white;
+        }
+
+        .back-link {
+            color: #218653;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #778078;
+        }
+
+        .safety-notice {
+            background: #fff8e7;
+            border-left: 4px solid #e5a52b;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="donor-dashboard.html">
+                <i class="bi bi-heart-fill me-2"></i>FoodRescue
+            </a>
+
+            <a href="donor-dashboard.html" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <a href="donor-dashboard.html" class="back-link">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+
+            <h2 class="mt-3">Add Food Donation</h2>
+            <p class="text-muted">Share surplus food and help someone in need.</p>
+        </div>
+
+        <div class="donation-card">
+
+            <div id="messageBox" class="alert d-none" role="alert"></div>
+
+            <form id="donationForm">
+
+                <h5 class="section-title">1. Food Information</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Food Name *</label>
+                        <input type="text" class="form-control" id="foodName" placeholder="Example: Vegetable Rice"
+                            required maxlength="150">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Food Category *</label>
+                        <select class="form-select" id="categoryId" required>
+                            <option value="">Select category</option>
+                            <option value="1">Prepared Meals</option>
+                            <option value="2">Bakery</option>
+                            <option value="3">Fresh Produce</option>
+                            <option value="4">Packaged Food</option>
+                            <option value="5">Dairy</option>
+                            <option value="6">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Food Description</label>
+                        <textarea class="form-control" id="description" rows="3"
+                            placeholder="Describe the food..."></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Quantity *</label>
+                        <input type="number" class="form-control" id="quantity" min="0.01" step="0.01"
+                            placeholder="Example: 10" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Quantity Unit *</label>
+                        <select class="form-select" id="quantityUnit" required>
+                            <option value="">Select unit</option>
+                            <option value="KG">Kilograms (KG)</option>
+                            <option value="PACKETS">Packets</option>
+                            <option value="MEALS">Meals</option>
+                            <option value="BOXES">Boxes</option>
+                            <option value="LITRES">Litres</option>
+                            <option value="ITEMS">Items</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Prepared Date & Time <span id="preparedRequired"></span>
+                        </label>
+                        <input type="datetime-local" class="form-control" id="preparedAt">
+
+                        <div class="help-text mt-1" id="preparedHelp">
+                            Enter when the food was prepared, if applicable.
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Safe Pickup Until *</label>
+                        <input type="datetime-local" class="form-control" id="safePickupUntil" required>
+
+                        <div class="help-text mt-1" id="pickupHelp">
+                            Select the last safe collection time for this food.
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="safety-notice" id="mealNotice">
+                            <i class="bi bi-info-circle me-1"></i>
+                            <strong>Food collection:</strong>
+                            Pickup can be scheduled on the same date or a later date,
+                            but it must be after preparation time.
+                            Enter a realistic deadline based on food type and storage conditions.
+                        </div>
+                    </div>
+
+                </div>
+
+                <h5 class="section-title">2. Food Safety Information</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Storage Method *</label>
+                        <select class="form-select" id="storageMethod" required>
+                            <option value="">Select storage method</option>
+                            <option value="ROOM_TEMPERATURE">Room Temperature</option>
+                            <option value="KEEP_HOT">Keep Hot</option>
+                            <option value="REFRIGERATED">Refrigerated</option>
+                            <option value="FROZEN">Frozen</option>
+                            <option value="COOL_DRY_PLACE">Cool and Dry Place</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Storage Instructions</label>
+                        <textarea class="form-control" id="storageInstructions" rows="2"
+                            placeholder="Example: Keep covered or refrigerate"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Allergen Information</label>
+                        <textarea class="form-control" id="allergenInformation" rows="2"
+                            placeholder="Example: Contains milk, nuts or gluten"></textarea>
+                    </div>
+
+                </div>
+
+                <h5 class="section-title">3. Pickup Location</h5>
+
+                <div class="row g-3">
+
+                    <div class="col-12">
+                        <label class="form-label">Pickup Address *</label>
+                        <textarea class="form-control" id="pickupAddress" rows="2"
+                            placeholder="Enter complete pickup address" required></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">City *</label>
+                        <input type="text" class="form-control" id="pickupCity" placeholder="Enter city" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">State</label>
+                        <input type="text" class="form-control" id="pickupState" placeholder="Enter state">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Postal Code</label>
+                        <input type="text" class="form-control" id="pickupPostalCode" placeholder="Enter postal code">
+                    </div>
+
+                </div>
+
+                <h5 class="section-title">4. Additional Information</h5>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Special Instructions</label>
+                        <textarea class="form-control" id="specialInstructions" rows="3"
+                            placeholder="Any additional information for the NGO..."></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn submit-btn" id="submitBtn">
+                        <i class="bi bi-check-circle me-2"></i>Submit Donation
+                    </button>
+
+                    <a href="donor-dashboard.html" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+                <p class="help-text mt-3">
+                    * Required fields. Provide accurate food safety and pickup information.
+                </p>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = "http://localhost:5000/api/donations";
+
+        const token = sessionStorage.getItem("foodrescueToken");
+        const userData = sessionStorage.getItem("foodrescueUser");
+
+        if (!token || !userData) {
+            window.location.href = "auth.html";
+        } else {
+            try {
+                const user = JSON.parse(userData);
+
+                if (user.role !== "DONOR") {
+                    alert("Only donors can add food donations.");
+                    window.location.href = "auth.html";
+                }
+            } catch (error) {
+                sessionStorage.removeItem("foodrescueToken");
+                sessionStorage.removeItem("foodrescueUser");
+                window.location.href = "auth.html";
+            }
+        }
+
+        const form = document.getElementById("donationForm");
+        const messageBox = document.getElementById("messageBox");
+        const submitBtn = document.getElementById("submitBtn");
+
+        const categoryInput = document.getElementById("categoryId");
+        const preparedInput = document.getElementById("preparedAt");
+        const pickupInput = document.getElementById("safePickupUntil");
+
+        function showMessage(message, success) {
+            messageBox.className = success
+                ? "alert alert-success"
+                : "alert alert-danger";
+
+            messageBox.textContent = message;
+        }
+
+        // Format local date and time for datetime-local inputs.
+        function localDateTime(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const hours = String(date.getHours()).padStart(2, "0");
+            const minutes = String(date.getMinutes()).padStart(2, "0");
+
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        // Update date rules whenever category or preparation time changes.
+        function updateDateRules() {
+            const now = new Date();
+            const nowString = localDateTime(now);
+
+            // Preparation cannot be in the future.
+            preparedInput.max = nowString;
+
+            const isPreparedMeal = categoryInput.value === "1";
+
+            document.getElementById("preparedRequired").textContent =
+                isPreparedMeal ? "*" : "(if applicable)";
+
+            preparedInput.required = isPreparedMeal;
+
+            if (isPreparedMeal) {
+                document.getElementById("preparedHelp").textContent =
+                    "Required for Prepared Meals. Enter the actual preparation date and time.";
+
+                document.getElementById("pickupHelp").textContent =
+                    "Pickup can be on the same date or a later date, but must be after preparation.";
+
+            } else {
+                document.getElementById("preparedHelp").textContent =
+                    "Enter when the food was prepared, if applicable.";
+
+                document.getElementById("pickupHelp").textContent =
+                    "Choose a realistic collection deadline based on food type and storage conditions.";
+            }
+
+            // Apply a minimum based on preparation time when provided.
+            // Do not impose a same-date maximum.
+            if (preparedInput.value) {
+                pickupInput.min = preparedInput.value;
+            } else {
+                pickupInput.min = nowString;
+            }
+
+            pickupInput.removeAttribute("max");
+        }
+
+        categoryInput.addEventListener("change", updateDateRules);
+        preparedInput.addEventListener("change", updateDateRules);
+
+        updateDateRules();
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const quantity = Number(document.getElementById("quantity").value);
+
+            if (!Number.isFinite(quantity) || quantity <= 0) {
+                showMessage("Please enter a valid quantity.", false);
+                return;
+            }
+
+            const isPreparedMeal = categoryInput.value === "1";
+
+            if (isPreparedMeal && !preparedInput.value) {
+                showMessage(
+                    "Please enter the preparation date and time for prepared meals.",
+                    false
+                );
+                return;
+            }
+
+            const now = new Date();
+            const pickupDate = new Date(pickupInput.value);
+
+            if (
+                !pickupInput.value ||
+                Number.isNaN(pickupDate.getTime()) ||
+                pickupDate <= now
+            ) {
+                showMessage(
+                    "Safe pickup deadline must be in the future. Please select a later time.",
+                    false
+                );
+                return;
+            }
+
+            let preparationDate = null;
+
+            if (preparedInput.value) {
+                preparationDate = new Date(preparedInput.value);
+
+                if (Number.isNaN(preparationDate.getTime())) {
+                    showMessage("Please enter a valid preparation date and time.", false);
+                    return;
+                }
+
+                if (preparationDate > now) {
+                    showMessage("Preparation date cannot be in the future.", false);
+                    return;
+                }
+
+                // Pickup must always be after preparation.
+                // Same-day and next-day pickup are both allowed.
+                if (pickupDate <= preparationDate) {
+                    showMessage(
+                        "Pickup deadline must be after preparation time.",
+                        false
+                    );
+                    return;
+                }
+            }
+
+            const donationData = {
+                foodName: document.getElementById("foodName").value.trim(),
+                categoryId: Number(categoryInput.value),
+                description: document.getElementById("description").value.trim(),
+                quantity: quantity,
+                quantityUnit: document.getElementById("quantityUnit").value,
+                preparedAt: preparedInput.value || null,
+                safePickupUntil: pickupInput.value,
+                storageMethod: document.getElementById("storageMethod").value,
+                storageInstructions: document.getElementById("storageInstructions").value.trim(),
+                allergenInformation: document.getElementById("allergenInformation").value.trim(),
+                pickupAddress: document.getElementById("pickupAddress").value.trim(),
+                pickupCity: document.getElementById("pickupCity").value.trim(),
+                pickupState: document.getElementById("pickupState").value.trim(),
+                pickupPostalCode: document.getElementById("pickupPostalCode").value.trim(),
+                specialInstructions: document.getElementById("specialInstructions").value.trim()
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            try {
+                const response = await fetch(API_BASE_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify(donationData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showMessage(data.message || "Unable to submit donation.", false);
+                    return;
+                }
+
+                showMessage(data.message || "Donation submitted successfully!", true);
+
+                form.reset();
+                updateDateRules();
+
+            } catch (error) {
+                console.error("Donation submission error:", error);
+
+                showMessage(
+                    "Cannot connect to the server. Please check whether the backend is running.",
+                    false
+                );
+
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML =
+                    '<i class="bi bi-check-circle me-2"></i>Submit Donation';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

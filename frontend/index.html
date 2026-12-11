@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodRescue connects surplus food donors with verified NGOs and shelters. Explore live donations, learn how the platform works, view our impact, and share feedback.">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>FoodRescue — Save Food. Share Hope.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/animations.css?v=3">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
+</head>
+<body>
+  <div class="announcement-bar">
+    <span><i class="bi bi-leaf me-2"></i>A little less waste. A lot more hope.</span>
+    <a href="#how-it-works">See how it works <i class="bi bi-arrow-up-right"></i></a>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav" id="siteNav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home" aria-label="FoodRescue home">
+        <span class="brand-mark"><i class="bi bi-heart-fill"></i><i class="bi bi-leaf-fill brand-leaf"></i></span>
+        <span>food<span class="brand-accent">rescue</span><small>GOOD FOOD, GOOD PURPOSE</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#donations">Explore food</a></li>
+          <li class="nav-item"><a class="nav-link" href="#impact">Our impact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#feedback">Feedback</a></li>
+        </ul>
+        <div class="nav-actions d-flex gap-2 align-items-center">
+          <a class="login-link" href="auth.html">Log in</a>
+          <a class="btn btn-primary-custom btn-sm" href="auth.html?mode=register">Get started <i class="bi bi-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HOME / HERO -->
+    <section class="hero-section" id="home">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 hero-copy">
+            <div class="eyebrow hero-reveal"><span class="eyebrow-dot"></span> A community-powered food movement</div>
+            <h1 class="hero-title hero-reveal">Good food<br>should never go<br><span>to waste.</span></h1>
+            <p class="hero-description hero-reveal">We bring surplus food and good people together. FoodRescue connects restaurants, caterers, and households with verified NGOs to rescue extra meals safely and on time.</p>
+            <div class="hero-buttons hero-reveal">
+              <a href="auth.html?mode=register&role=donor" class="btn btn-primary-custom btn-lg">Donate food <i class="bi bi-arrow-up-right ms-2"></i></a>
+              <a href="#donations" class="btn btn-outline-custom btn-lg"><i class="bi bi-search me-2"></i>Find food</a>
+            </div>
+            <div class="hero-trust hero-reveal">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar avatar-a">R</span><span class="avatar avatar-b">A</span><span class="avatar avatar-c">M</span><span class="avatar avatar-d"><i class="bi bi-heart-fill"></i></span>
+              </div>
+              <div><strong>Small acts, shared impact.</strong><small>Role-based Donor &amp; NGO dashboards with live pickup tracking.</small></div>
+            </div>
+          </div>
+          <div class="col-lg-6 hero-visual-wrap">
+            <div class="hero-visual">
+              <div class="hero-image-main">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Fresh, colourful food prepared for sharing">
+                <div class="image-label"><span class="label-icon"><i class="bi bi-heart-fill"></i></span><span><strong>Share a meal</strong><small>Make a difference today</small></span></div>
+              </div>
+              <div class="floating-card floating-card-top"><span class="float-icon"><i class="bi bi-basket2-fill"></i></span><span><strong>Fresh food,</strong><small>new possibilities.</small></span></div>
+              <div class="floating-card floating-card-bottom"><span class="float-icon orange"><i class="bi bi-recycle"></i></span><span><strong>Waste less.</strong><small>Care a little more.</small></span></div>
+              <div class="hero-sparkle sparkle-one">✳</div><div class="hero-sparkle sparkle-two">✦</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <span>MADE FOR PEOPLE. BETTER FOR THE PLANET.</span>
+        <a href="#how-it-works" class="scroll-cue">Scroll to explore <i class="bi bi-arrow-down"></i></a>
+      </div>
+    </section>
+
+    <!-- OUR IMPACT -->
+    <section class="impact-strip" id="impact">
+      <div class="container">
+        <div class="impact-heading">
+          <span class="eyebrow">THE DIFFERENCE WE MAKE</span>
+          <p>Every rescued meal is a step toward a kinder, less wasteful world—tracked directly through our database.</p>
+        </div>
+        <div class="row g-4 impact-grid">
+          <div class="col-6 col-lg-3"><div class="impact-item"><div class="impact-icon"><i class="bi bi-egg-fried"></i></div><strong><span class="counter" id="statRescuedUnits" data-target="0">0</span><span class="counter-suffix">+</span></strong><small>Food units listed &amp; shared</small></div></div>
+          <div class="col-6 col-lg-3"><div class="impact-item"><div class="impact-icon"><i class="bi bi-shop"></i></div><strong><span class="counter" id="statActiveDonors" data-target="0">0</span><span class="counter-suffix">+</span></strong><small>Registered food donors</small></div></div>
+          <div class="col-6 col-lg-3"><div class="impact-item"><div class="impact-icon"><i class="bi bi-people"></i></div><strong><span class="counter" id="statNgoPartners" data-target="0">0</span><span class="counter-suffix">+</span></strong><small>Community &amp; NGO partners</small></div></div>
+          <div class="col-6 col-lg-3"><div class="impact-item"><div class="impact-icon"><i class="bi bi-check2-circle"></i></div><strong><span class="counter" id="statCompletedRescues" data-target="0">0</span><span class="counter-suffix"></span></strong><small>Completed food rescues</small></div></div>
+        </div>
+        <div class="impact-actions">
+          <button type="button" class="btn btn-outline-custom btn-sm" id="openImpactDetailsBtn">
+            <i class="bi bi-bar-chart-line me-1"></i> View Impact Breakdown
+          </button>
+        </div>
+        <div class="impact-note" id="impactStatusNote"><i class="bi bi-info-circle"></i> Syncing live platform metrics from FoodRescue database...</div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-pad how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">A SIMPLE WAY TO DO GOOD</span>
+          <h2>Good things happen<br><span>when we share.</span></h2>
+          <p>Click any step below to see full instructions, safety guidelines, and quick actions for Donors and NGOs.</p>
+        </div>
+        <div class="row g-4 steps-row">
+          <div class="col-md-4">
+            <article class="step-card reveal is-interactive" role="button" tabindex="0" data-step-modal="step1">
+              <div class="step-number">01</div>
+              <div class="step-illustration illustration-green"><i class="bi bi-basket2-fill"></i></div>
+              <h3>List your extra food</h3>
+              <p>Donors share details about surplus food, quantity, storage method, and safe collection deadline.</p>
+              <span class="step-link">See donor steps &amp; fields <i class="bi bi-arrow-right"></i></span>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="step-card reveal is-interactive" role="button" tabindex="0" data-step-modal="step2">
+              <div class="step-number">02</div>
+              <div class="step-illustration illustration-peach"><i class="bi bi-hand-thumbs-up"></i></div>
+              <h3>Connect with a cause</h3>
+              <p>Verified community organisations discover available donations, check safety notes, and request a pickup.</p>
+              <span class="step-link">See NGO request guide <i class="bi bi-arrow-right"></i></span>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="step-card reveal is-interactive" role="button" tabindex="0" data-step-modal="step3">
+              <div class="step-number">03</div>
+              <div class="step-illustration illustration-yellow"><i class="bi bi-heart-fill"></i></div>
+              <h3>Rescue and share</h3>
+              <p>Coordinate collection, confirm handover on your dashboard, and celebrate food put to good use.</p>
+              <span class="step-link">See pickup &amp; handover flow <i class="bi bi-arrow-right"></i></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE FOOD (Preserves the 3 original food cards & images + interactive buttons) -->
+    <section class="section-pad donations-section" id="donations">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <span class="eyebrow">GOOD FOOD, READY TO SHARE</span>
+            <h2>Explore food<br><span>near your community.</span></h2>
+          </div>
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button type="button" class="btn btn-primary-custom btn-sm" id="openLiveFoodModalBtn">
+              <i class="bi bi-search me-1"></i> Browse Live Database Food
+            </button>
+            <a href="auth.html" class="text-link">Log in to request <i class="bi bi-arrow-up-right"></i></a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="food-card reveal is-interactive" role="button" tabindex="0" data-food-preview="0">
+              <div class="food-image">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Fresh vegetable meal">
+                <span class="food-tag">Prepared meals</span>
+                <button type="button" class="save-button" aria-label="Save sample listing"><i class="bi bi-heart"></i></button>
+              </div>
+              <div class="food-content">
+                <div class="food-meta"><span><i class="bi bi-basket"></i> Prepared meals</span><span class="availability-dot">Keep Hot</span></div>
+                <h3>Fresh vegetable meal boxes</h3>
+                <p><i class="bi bi-geo-alt"></i> Sample location · Bengaluru</p>
+                <div class="food-card-bottom">
+                  <strong>25 meals</strong>
+                  <a href="auth.html" aria-label="View meal details" data-food-trigger="0"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="food-card reveal is-interactive" role="button" tabindex="0" data-food-preview="1">
+              <div class="food-image">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Freshly baked bread">
+                <span class="food-tag">Bakery items</span>
+                <button type="button" class="save-button" aria-label="Save sample listing"><i class="bi bi-heart"></i></button>
+              </div>
+              <div class="food-content">
+                <div class="food-meta"><span><i class="bi bi-basket"></i> Bakery items</span><span class="availability-dot">Cool &amp; Dry</span></div>
+                <h3>Fresh bakery collection</h3>
+                <p><i class="bi bi-geo-alt"></i> Sample location · Bengaluru</p>
+                <div class="food-card-bottom">
+                  <strong>40 packets</strong>
+                  <a href="auth.html" aria-label="View bakery details" data-food-trigger="1"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="food-card reveal is-interactive" role="button" tabindex="0" data-food-preview="2">
+              <div class="food-image">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Fresh salad bowl">
+                <span class="food-tag">Fresh produce</span>
+                <button type="button" class="save-button" aria-label="Save sample listing"><i class="bi bi-heart"></i></button>
+              </div>
+              <div class="food-content">
+                <div class="food-meta"><span><i class="bi bi-basket"></i> Fresh produce</span><span class="availability-dot">Refrigerated</span></div>
+                <h3>Seasonal fresh produce</h3>
+                <p><i class="bi bi-geo-alt"></i> Sample location · Bengaluru</p>
+                <div class="food-card-bottom">
+                  <strong>18 kg</strong>
+                  <a href="auth.html" aria-label="View produce details" data-food-trigger="2"><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="demo-disclaimer">
+          <i class="bi bi-info-circle me-1"></i> Click any food card to inspect safety &amp; pickup details, or use <strong>Browse Live Database Food</strong> above to search real active donations.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT OUR WEBSITE -->
+    <section class="mission-section section-pad" id="about">
+      <div class="container">
+        <div class="mission-panel">
+          <div class="mission-art">
+            <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1000&q=85" alt="A table of food ready to be shared">
+            <span class="mission-sticker"><i class="bi bi-heart-fill"></i><br>About<br>Website</span>
+          </div>
+          <div class="mission-copy">
+            <span class="eyebrow">ABOUT OUR WEBSITE</span>
+            <h2>It's not extra food.<br><span>It's an opportunity.</span></h2>
+            <p><strong>FoodRescue</strong> is a community food-sharing website built to connect households, restaurants, bakeries, and event hosts who have extra edible food with verified NGOs and shelters that serve people in need.</p>
+            <p>Instead of letting good meals go to waste, our website makes it easy for customers and donors to share surplus food safely—helping reduce hunger, cut household and business waste, and support a cleaner, kinder society.</p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button type="button" class="btn btn-primary-custom" id="openAboutWebsiteBtn">
+                Why It Helps Society <i class="bi bi-heart ms-2"></i>
+              </button>
+              <a href="#feedback" class="btn btn-outline-custom">Share Feedback</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK SYSTEM -->
+    <section class="section-pad feedback-section" id="feedback">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">COMMUNITY FEEDBACK SYSTEM</span>
+          <h2>Your voice helps<br><span>improve FoodRescue.</span></h2>
+          <p>Rate your experience and share suggestions as a Donor, NGO Partner, or Visitor.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="feedback-card">
+              <h3>Send Feedback</h3>
+              <p class="feedback-lead">Tell us what worked well or what we should improve next.</p>
+
+              <form id="feedbackForm" class="feedback-form" novalidate>
+                <div class="mb-3">
+                  <label for="feedbackName" class="form-label">Your Name</label>
+                  <input type="text" id="feedbackName" class="form-control" placeholder="e.g. Aarav Sharma" required minlength="2">
+                </div>
+
+                <div class="mb-3">
+                  <label for="feedbackEmail" class="form-label">Email Address</label>
+                  <input type="email" id="feedbackEmail" class="form-control" placeholder="you@example.com" required>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="feedbackRole" class="form-label">Your Role</label>
+                    <select id="feedbackRole" class="form-select">
+                      <option value="Donor">Food Donor</option>
+                      <option value="NGO Partner">NGO Partner</option>
+                      <option value="Community Visitor" selected>Community Visitor</option>
+                      <option value="Volunteer">Volunteer</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label d-block">Rating</label>
+                    <div class="star-rating" id="feedbackStars" role="radiogroup" aria-label="Rate FoodRescue from 1 to 5 stars">
+                      <button type="button" class="star-btn active" data-rating="1" aria-label="1 star"><i class="bi bi-star-fill"></i></button>
+                      <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars"><i class="bi bi-star-fill"></i></button>
+                      <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars"><i class="bi bi-star-fill"></i></button>
+                      <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars"><i class="bi bi-star-fill"></i></button>
+                      <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars"><i class="bi bi-star-fill"></i></button>
+                    </div>
+                    <input type="hidden" id="feedbackRatingValue" value="5">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="feedbackSubject" class="form-label">Topic / Subject</label>
+                  <input type="text" id="feedbackSubject" class="form-control" placeholder="e.g. Pickup coordination, UI idea" required>
+                </div>
+
+                <div class="mb-3">
+                  <label for="feedbackMessage" class="form-label">Your Feedback</label>
+                  <textarea id="feedbackMessage" class="form-control" rows="3" placeholder="Write your feedback or suggestion..." required minlength="8"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100" id="feedbackSubmitBtn">
+                  Submit Feedback <i class="bi bi-send ms-1"></i>
+                </button>
+
+                <div id="feedbackAlert" class="mt-3 small fw-semibold text-center" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="feedback-card">
+              <div class="feedback-summary-bar">
+                <div class="rating-big">
+                  <strong id="avgFeedbackRating">5.0</strong>
+                  <div>
+                    <div class="rating-stars-display" id="avgFeedbackStars" aria-hidden="true">
+                      <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                    </div>
+                    <small class="text-muted" id="feedbackCountLabel">Community ratings &amp; notes</small>
+                  </div>
+                </div>
+                <span class="live-pill" id="feedbackSyncBadge"><i class="bi bi-chat-left-text"></i> Community Board</span>
+              </div>
+
+              <div class="feedback-list" id="feedbackList">
+                <!-- Populated dynamically by main.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="get-started">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-decoration">✳</div>
+          <span class="eyebrow">YOUR NEXT SMALL ACT MATTERS</span>
+          <h2>Have food to share?<br><span>Let's make it count.</span></h2>
+          <p>Whether you have extra food or can help distribute it, there's a place for you here.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="auth.html?mode=register&role=donor" class="btn btn-light-custom btn-lg">I want to donate <i class="bi bi-arrow-up-right ms-2"></i></a>
+            <a href="auth.html?mode=register&role=ngo" class="btn btn-ghost-light btn-lg">I'm an NGO</a>
+          </div>
+          <small class="cta-note">Register or log in to access your FoodRescue Donor or NGO dashboard.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-5">
+          <a class="navbar-brand brand footer-brand" href="#home">
+            <span class="brand-mark"><i class="bi bi-heart-fill"></i><i class="bi bi-leaf-fill brand-leaf"></i></span>
+            <span>food<span class="brand-accent">rescue</span><small>GOOD FOOD, GOOD PURPOSE</small></span>
+          </a>
+          <p class="footer-description">Helping good food find a good home. One thoughtful connection at a time.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Explore</h4>
+          <a href="#how-it-works">How it works</a>
+          <a href="#donations">Explore food</a>
+          <a href="#impact">Our impact</a>
+          <a href="#about">About website</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Get involved</h4>
+          <a href="auth.html?mode=register&role=donor">Donate food</a>
+          <a href="auth.html?mode=register&role=ngo">NGO partners</a>
+          <a href="auth.html">Log in</a>
+          <a href="#feedback">Feedback</a>
+        </div>
+        <div class="col-lg-3">
+          <h4>Stay connected</h4>
+          <p class="footer-description">Have suggestions for FoodRescue? Share them in our <a href="#feedback" class="text-white text-decoration-underline">Feedback section</a>.</p>
+          <div class="social-links">
+            <a href="#home" aria-label="Home"><i class="bi bi-house"></i></a>
+            <a href="#donations" aria-label="Explore food"><i class="bi bi-basket2"></i></a>
+            <a href="#feedback" aria-label="Feedback"><i class="bi bi-chat-left-text"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> FoodRescue. Built with purpose.</span>
+        <span>Developed by Sagar Nayak</span>
+        <span>Less waste. More care. <i class="bi bi-heart-fill"></i></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Details Modal (reused cleanly by steps, food cards, impact breakdown, about website, and live food search) -->
+  <div class="modal fade" id="frInfoModal" tabindex="-1" aria-labelledby="frInfoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content fr-modal">
+        <div class="modal-header">
+          <h5 class="modal-title" id="frInfoModalLabel">FoodRescue Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="frInfoModalBody"></div>
+        <div class="modal-footer" id="frInfoModalFooter">
+          <button type="button" class="btn btn-outline-custom btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js?v=6"></script>
+</body>
+</html>
